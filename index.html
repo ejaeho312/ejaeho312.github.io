@@ -57,7 +57,7 @@ h1{margin:0;font-size:36px;font-weight:600;line-height:1.15}
 .news{list-style:none;margin:0;padding:4px 24px;background:var(--tint);border-radius:10px}
 .news li{display:flex;gap:20px;padding:12px 0;border-bottom:1px solid #e1e7ec;font-size:15px;line-height:1.55}
 .news li:last-child{border-bottom:0}
-.news time{flex:0 0 76px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);padding-top:2px}
+.news time{flex:0 0 56px;font-weight:500;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted);padding-top:2px}
 
 .two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
 .two h3{margin:0 0 8px;font-size:19px;font-weight:600}
@@ -80,6 +80,7 @@ h1{margin:0;font-size:36px;font-weight:600;line-height:1.15}
 .list .m{margin:0;font-size:14px;line-height:1.5;color:var(--muted)}
 .links{margin:8px 0 0;display:flex;flex-wrap:wrap;gap:6px}
 .links a{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:3px 9px;border:1px solid var(--accent-soft);border-radius:4px;color:var(--accent)}
+.links .off{font-family:'IBM Plex Mono',monospace;font-size:12px;padding:3px 9px;border:1px solid #dfe5eb;border-radius:4px;color:#9aa5b1;cursor:not-allowed}
 .links a:hover{background:#f0f8f7;text-decoration:none}
 .m strong{font-weight:600;color:var(--ink)}
 sup{font-size:.75em;line-height:0}
@@ -298,7 +299,7 @@ footer{margin-top:72px;font-size:13px;color:var(--muted)}
 var C = 'S.-Y. Chung, J. Hwang';
 // Links: paper (journal/DOI or conference page), arxiv, code (GitHub). Buttons appear only for fields that exist.
 var PUBS = [
-  { year: 2027, tag: 'AI', title: 'The Batch Size Can Be One: Test-Time Adaptation from Classifier Geometry', authors: 'J. Hwang, Y. Oh, J. Shin, J. Lee, S. Yoon*, U. Hwang*', venue: 'International Conference on Learning Representations (ICLR 2027)', arxiv: 'https://arxiv.org/abs/2610.36628' },
+  { year: 2027, tag: 'AI', sel: true, title: 'The Batch Size Can Be One: Test-Time Adaptation from Classifier Geometry', authors: 'J. Hwang, Y. Oh, J. Shin, J. Lee, S. Yoon*, U. Hwang*', venue: 'International Conference on Learning Representations (ICLR 2027)', paperPending: true, arxiv: 'https://arxiv.org/abs/2610.36628' },
   { year: 2026, tag: 'AI', title: 'Certified Adaptive List Decoding for Error-Correcting Codes', authors: 'J. Hwang, B.-S. Won*, U. Hwang*', venue: 'arXiv preprint arXiv:2610.27805', arxiv: 'https://arxiv.org/abs/2610.27805' },
   { year: 2026, tag: 'AI', title: 'Quantum Tunneling-Aware Machine Learning: Physics-Derived Noise Models for Robust Deployment', authors: 'U. Hwang*, J. Hwang', venue: 'arXiv preprint arXiv:2606.00741', arxiv: 'https://arxiv.org/abs/2606.00741' },
   { year: 2026, tag: 'PDE', title: 'A dichotomy for the global existence of solutions to reaction-diffusion equations and systems with time-dependent sources on bounded domains', authors: 'S.-Y. Chung*, J. Hwang', venue: 'Journal of Mathematical Analysis and Applications', paper: 'https://doi.org/10.1016/j.jmaa.2025.129905' },
@@ -306,7 +307,7 @@ var PUBS = [
   { year: 2025, tag: 'PDE', title: 'Criteria for blow-up phenomena for solutions to nonlinear reaction–diffusion equations on cones', authors: 'S.-Y. Chung*, J. Hwang', venue: 'Mathematical Methods in the Applied Sciences', paper: 'https://doi.org/10.1002/mma.70017' },
   { year: 2024, tag: 'PDE', title: 'A necessary and sufficient condition for the global existence of solutions to nonlinear reaction-diffusion equations on the half-spaces in ℝ<sup>N</sup>', authors: 'S.-Y. Chung, J. Hwang*', venue: 'Mathematical Methods in the Applied Sciences', paper: 'https://doi.org/10.1002/mma.9721' },
   { year: 2024, tag: 'PDE', title: 'A necessary and sufficient condition for the existence of global solutions to reaction-diffusion equations on bounded domains', authors: 'S.-Y. Chung*, J. Hwang', venue: 'Boundary Value Problems', paper: 'https://doi.org/10.1186/s13661-024-01822-w' },
-  { year: 2024, tag: 'PDE', sel: true, title: 'A necessary and sufficient condition for the global existence of solutions to fractional reaction-diffusion equations on ℝ<sup>N</sup>', authors: 'S.-Y. Chung*, J. Hwang', venue: 'Fractional Calculus and Applied Analysis', paper: 'https://doi.org/10.1007/s13540-024-00310-3' },
+  { year: 2024, tag: 'PDE', title: 'A necessary and sufficient condition for the global existence of solutions to fractional reaction-diffusion equations on ℝ<sup>N</sup>', authors: 'S.-Y. Chung*, J. Hwang', venue: 'Fractional Calculus and Applied Analysis', paper: 'https://doi.org/10.1007/s13540-024-00310-3' },
   { year: 2022, tag: 'PDE', title: 'Blow-up conditions of nonlinear parabolic equations and systems under mixed nonlinear boundary conditions', authors: 'S.-Y. Chung, J. Hwang*', venue: 'Boundary Value Problems', paper: 'https://doi.org/10.1186/s13661-022-01627-9' },
   { year: 2022, tag: 'PDE', title: 'A necessary and sufficient condition for the existence of global solutions to discrete semilinear parabolic equations on networks', authors: 'S.-Y. Chung*, J. Hwang', venue: 'Chaos, Solitons &amp; Fractals', paper: 'https://doi.org/10.1016/j.chaos.2022.112055' },
   { year: 2021, tag: 'PDE', title: 'A complete characterization of Fujita’s blow-up solutions for discrete p-Laplacian parabolic equations under the mixed boundary conditions on networks', authors: 'S.-Y. Chung, J. Hwang*', venue: 'Journal of Mathematical Analysis and Applications', paper: 'https://doi.org/10.1016/j.jmaa.2020.124859' },
@@ -336,16 +337,18 @@ var TALKS = [
   { year: 2017, tag: 'PDE', kind: 'Domestic', event: 'KMS Spring Meeting' }
 ];
 
+// News: papers from 2027 onward, grouped by year (newest year first).
 var NEWS = [
-  { date: 'Dec 2026', text: 'Paper accepted at <em>International Conference on Learning Representations (ICLR 2027)</em>: The Batch Size Can Be One: Test-Time Adaptation from Classifier Geometry.' },
-  { date: 'May 2026', text: 'Paper published in <em>Differential and Integral Equations</em>: Blow-up phenomena for solutions to reaction-diffusion systems on networks.' },
-  { date: 'Feb 2026', text: 'Paper published in <em>Journal of Mathematical Analysis and Applications</em>: A dichotomy for the global existence of solutions to reaction-diffusion equations and systems with time-dependent sources on bounded domains.' }
+  { year: 2027, items: [
+    'Paper accepted at <em>International Conference on Learning Representations (ICLR 2027)</em>: The Batch Size Can Be One: Test-Time Adaptation from Classifier Geometry.'
+  ] }
 ];
 
 // ---------- Rendering ----------
 function pubLinks(p) {
   var L = [];
   if (p.paper) L.push('<a href="' + p.paper + '" target="_blank" rel="noopener">Paper</a>');
+  else if (p.paperPending) L.push('<span class="off" title="Camera-ready version coming soon" aria-disabled="true">Paper</span>');
   if (p.arxiv) L.push('<a href="' + p.arxiv + '" target="_blank" rel="noopener">arXiv</a>');
   if (p.code) L.push('<a href="' + p.code + '" target="_blank" rel="noopener">Code</a>');
   return L.length ? '<p class="links">' + L.join('') + '</p>' : '';
@@ -373,7 +376,7 @@ function render() {
   document.getElementById('talks-count').textContent = ts.length ? ts.length + (ts.length === 1 ? ' talk' : ' talks') : '';
 }
 document.getElementById('selected').innerHTML = PUBS.filter(function (p) { return p.sel; }).map(function (p) { return pubItem(p, false); }).join('');
-document.getElementById('news').innerHTML = NEWS.map(function (n) { return '<li><time>' + n.date + '</time><span>' + n.text + '</span></li>'; }).join('');
+document.getElementById('news').innerHTML = NEWS.map(function (g) { return g.items.map(function (t, k) { return '<li><time>' + (k === 0 ? g.year : '') + '</time><span>' + t + '</span></li>'; }).join(''); }).join('');
 document.querySelectorAll('[data-filter]').forEach(function (group) {
   group.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
