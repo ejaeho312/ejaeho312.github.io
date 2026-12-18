@@ -69,6 +69,7 @@ h1{margin:0;font-size:36px;font-weight:600;line-height:1.15}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin-bottom:24px}
 .filters{display:flex;gap:6px}
 .filters button{min-height:36px;padding:6px 14px;border-radius:6px;font:inherit;font-size:14px;cursor:pointer;border:1px solid #cfd8e0;background:#fff;color:var(--ink)}
+.filters button:disabled{color:#9aa5b1;border-color:#e3e8ed;background:#f7f9fa;cursor:not-allowed}
 .filters button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent);color:#fff}
 .count{margin:0 0 8px;font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--muted)}
 
@@ -160,7 +161,10 @@ footer{margin-top:72px;font-size:13px;color:var(--muted)}
     </div>
   </div>
 
-  <h2 class="label">NEWS</h2>
+  <div class="head" style="margin:48px 0 12px;align-items:center">
+    <h2 class="label" style="margin:0">NEWS</h2>
+    <div class="filters" role="group" aria-label="Filter news by year" id="news-years"></div>
+  </div>
   <ul class="news" id="news"></ul>
 
   <h2 class="label" style="margin-bottom:20px">RESEARCH</h2>
@@ -337,12 +341,14 @@ var TALKS = [
   { year: 2017, tag: 'PDE', kind: 'Domestic', event: 'KMS Spring Meeting' }
 ];
 
-// News: papers from 2027 onward, grouped by year (newest year first).
-var NEWS = [
-  { year: 2027, items: [
+// News: one button per year in NEWS_YEARS. A year with no items shows a disabled button.
+var NEWS_YEARS = [2027, 2028];
+var NEWS = {
+  2027: [
     'Paper accepted at <em>International Conference on Learning Representations (ICLR 2027)</em>: The Batch Size Can Be One: Test-Time Adaptation from Classifier Geometry.'
-  ] }
-];
+  ],
+  2028: []
+};
 
 // ---------- Rendering ----------
 function pubLinks(p) {
@@ -376,7 +382,23 @@ function render() {
   document.getElementById('talks-count').textContent = ts.length ? ts.length + (ts.length === 1 ? ' talk' : ' talks') : '';
 }
 document.getElementById('selected').innerHTML = PUBS.filter(function (p) { return p.sel; }).map(function (p) { return pubItem(p, false); }).join('');
-document.getElementById('news').innerHTML = NEWS.map(function (g) { return g.items.map(function (t, k) { return '<li><time>' + (k === 0 ? g.year : '') + '</time><span>' + t + '</span></li>'; }).join(''); }).join('');
+(function () {
+  var box = document.getElementById('news-years'), list = document.getElementById('news');
+  var withItems = NEWS_YEARS.filter(function (y) { return (NEWS[y] || []).length; });
+  var cur = withItems.length ? withItems[withItems.length - 1] : null;
+  function draw() {
+    box.innerHTML = NEWS_YEARS.map(function (y) {
+      var has = (NEWS[y] || []).length > 0;
+      return '<button type="button" data-y="' + y + '" aria-pressed="' + (y === cur) + '"' + (has ? '' : ' disabled') + '>' + y + '</button>';
+    }).join('');
+    list.innerHTML = cur === null ? '' : NEWS[cur].map(function (t) { return '<li><span>' + t + '</span></li>'; }).join('');
+  }
+  box.addEventListener('click', function (e) {
+    var b = e.target.closest('button'); if (!b || b.disabled) return;
+    cur = +b.dataset.y; draw();
+  });
+  draw();
+})();
 document.querySelectorAll('[data-filter]').forEach(function (group) {
   group.addEventListener('click', function (e) {
     var b = e.target.closest('button'); if (!b) return;
